@@ -301,7 +301,10 @@
           .map((i) => `<li>${escapeHtml(i.q)}</li>`).join("");
         const more = qs.length > 3
           ? `<li class="more">还有 ${qs.length - 3} 个问题…</li>` : "";
+        const pred = t.month === 1 && t.status === "保留题"
+          ? `<span class="pred-tag">预测</span>` : "";
         return `<button class="topic-card" data-id="${escapeHtml(t.id)}">
+            ${pred}
             <div class="tc-top">
               <span class="badge p${t.part}">${partLabel(t.part)}</span>
               ${statusTag(t.status)}
