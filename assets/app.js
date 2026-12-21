@@ -182,11 +182,8 @@
 
   const partLabel = (p) => (p === 2 ? "Part 2 & 3" : "Part " + p);
 
-  const statusTag = (s, t) => {
-    const mark = s === "保留题" && t && t.month === 1
-      ? `<i class="pred-mark">预测</i>` : "";
-    return `<span class="stag ${STATUS_CLS[s] || "st-none"}">${escapeHtml(s || "未标注")}${mark}</span>`;
-  };
+  const statusTag = (s) =>
+    `<span class="stag ${STATUS_CLS[s] || "st-none"}">${escapeHtml(s || "未标注")}</span>`;
 
   // "2026-09-01" → "09-01"；格式不对就原样显示
   const shortDate = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? d.slice(5) : d);
@@ -249,7 +246,11 @@
       used.concat(extra).map((s) => ({ k: s, label: s }))
     );
     $("#statusPills").innerHTML = statusPills
-      .map((o) => `<button class="pill${state.status === o.k ? " active" : ""}" data-status="${escapeHtml(o.k)}">${escapeHtml(o.label)}</button>`)
+      .map((o) => {
+        const mark = state.period === "1-4月" && o.k === "保留题"
+          ? `<i class="pred-mark">预测</i>` : "";
+        return `<button class="pill${state.status === o.k ? " active" : ""}" data-status="${escapeHtml(o.k)}">${escapeHtml(o.label)}${mark}</button>`;
+      })
       .join("");
   }
 
@@ -307,7 +308,7 @@
         return `<button class="topic-card" data-id="${escapeHtml(t.id)}">
             <div class="tc-top">
               <span class="badge p${t.part}">${partLabel(t.part)}</span>
-              ${statusTag(t.status, t)}
+              ${statusTag(t.status)}
               ${t.part === 2 ? `<span class="cat">${escapeHtml(t.category || "")}</span>` : ""}
               <span class="tc-count">${countOf(t)} 题</span>
             </div>
@@ -379,7 +380,7 @@
     const head = `<div class="detail-head">
         <div class="detail-meta">
           <span class="badge p${t.part}">${partLabel(t.part)}</span>
-          ${statusTag(t.status, t)}
+          ${statusTag(t.status)}
           <span class="cat">${escapeHtml(t.category || "")}</span>
           <span class="tc-count">${countOf(t)} 题</span>
           ${t.date && t.status !== "保留题" ? `<span class="tc-date">${escapeHtml(t.date)} 更新</span>` : ""}
