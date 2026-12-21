@@ -452,7 +452,8 @@
     }
   };
   const updateSeasonTag = () => {
-    $("#seasonTag").textContent = `${YEAR} 年 ${state.period}`;
+    const cur = PERIODS.find((x) => x.label === state.period);
+    $("#seasonTag").textContent = `${(cur && cur.year) || YEAR} 年 ${state.period}`;
   };
   buildFilters();
   updateSeasonTag();
