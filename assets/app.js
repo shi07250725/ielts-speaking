@@ -182,8 +182,11 @@
 
   const partLabel = (p) => (p === 2 ? "Part 2 & 3" : "Part " + p);
 
-  const statusTag = (s) =>
-    `<span class="stag ${STATUS_CLS[s] || "st-none"}">${escapeHtml(s || "未标注")}</span>`;
+  const statusTag = (s, t) => {
+    const mark = s === "保留题" && t && t.month === 1
+      ? `<i class="pred-mark">预测</i>` : "";
+    return `<span class="stag ${STATUS_CLS[s] || "st-none"}">${escapeHtml(s || "未标注")}${mark}</span>`;
+  };
 
   // "2026-09-01" → "09-01"；格式不对就原样显示
   const shortDate = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? d.slice(5) : d);
@@ -290,9 +293,9 @@
       .join(" · ");
     const scope = state.period;
     $("#stat").innerHTML =
-      `<span class="stat-scope">${escapeHtml(scope)}</span>　共 <b>${list.length}</b> 个话题 · <b>${qs}</b> 道题` +
-      (dist ? `　（${dist}）` : "") +
-      `　题库总数 ${TOPICS.length}`;
+      `<span class="stat-scope">${escapeHtml(scope)}</span>` +
+      `<span class="stat-main">共 <b>${list.length}</b> 个话题 · <b>${qs}</b> 道题</span>` +
+      `<span class="stat-sub">${dist ? `（${dist}）` : ""}　题库总数 ${TOPICS.length}</span>`;
 
     $("#topicGrid").innerHTML = list
       .map((t) => {
@@ -301,13 +304,10 @@
           .map((i) => `<li>${escapeHtml(i.q)}</li>`).join("");
         const more = qs.length > 3
           ? `<li class="more">还有 ${qs.length - 3} 个问题…</li>` : "";
-        const pred = t.month === 1 && t.status === "保留题"
-          ? `<span class="pred-tag">预测</span>` : "";
         return `<button class="topic-card" data-id="${escapeHtml(t.id)}">
-            ${pred}
             <div class="tc-top">
               <span class="badge p${t.part}">${partLabel(t.part)}</span>
-              ${statusTag(t.status)}
+              ${statusTag(t.status, t)}
               ${t.part === 2 ? `<span class="cat">${escapeHtml(t.category || "")}</span>` : ""}
               <span class="tc-count">${countOf(t)} 题</span>
             </div>
@@ -379,7 +379,7 @@
     const head = `<div class="detail-head">
         <div class="detail-meta">
           <span class="badge p${t.part}">${partLabel(t.part)}</span>
-          ${statusTag(t.status)}
+          ${statusTag(t.status, t)}
           <span class="cat">${escapeHtml(t.category || "")}</span>
           <span class="tc-count">${countOf(t)} 题</span>
           ${t.date && t.status !== "保留题" ? `<span class="tc-date">${escapeHtml(t.date)} 更新</span>` : ""}
