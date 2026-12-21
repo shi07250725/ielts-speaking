@@ -205,9 +205,10 @@
       const n = TOPICS.filter((t) => periodOf(t.month) === p.label).length;
       // 最新季度（数组第一个）标「当季题库」
       const hot = p === PERIODS[0]
-        ? `<span class="hot-tag">当季题库</span>` : "";
+        ? `<span class="hot-tag">最新题库</span>` : "";
+      const yr = p.year || YEAR;
       return `<button class="sbtn${state.period === p.label ? " active" : ""}" data-period="${escapeHtml(p.label)}">
-        ${escapeHtml(p.label)}${hot}<span class="cnt">${n}</span>
+        <span class="s-yr">${yr}</span>${escapeHtml(p.label)}${hot}<span class="cnt">${n}</span>
       </button>`;
     }).join("");
   }
