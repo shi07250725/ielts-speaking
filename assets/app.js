@@ -247,8 +247,11 @@
     );
     $("#statusPills").innerHTML = statusPills
       .map((o) => {
-        const mark = state.period === "1-4月" && o.k === "保留题"
-          ? `<i class="pred-mark">预测</i>` : "";
+        let mark = "";
+        if (state.period === "1-4月") {
+          if (o.k === "保留题") mark = `<i class="pred-mark">预测</i>`;
+          if (o.k === "新题") mark = `<i class="soon-mark">即将更新</i>`;
+        }
         return `<button class="pill${state.status === o.k ? " active" : ""}" data-status="${escapeHtml(o.k)}">${escapeHtml(o.label)}${mark}</button>`;
       })
       .join("");
