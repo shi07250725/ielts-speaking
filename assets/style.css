@@ -137,10 +137,10 @@ body{
 .practice-switch input{accent-color:var(--brand);width:15px;height:15px;cursor:pointer}
 
 /* 题目身份标签：橙系=本季重点（新题实心、改编描边），绿系=必备/保留（实心 vs 浅底） */
-.stag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;flex:none}
+.stag{position:relative;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;flex:none}
 .st-new{background:var(--brand);color:#fff}
-.st-must{background:var(--accent);color:#fff}
-.st-keep{background:var(--accent-soft);color:var(--accent-ink);border:1px solid transparent}
+.st-must{background:#174ea6;color:#fff}
+.st-keep{background:#eef2ff;color:#4457a8;border:1px solid #dbe3ff}
 .st-none{background:var(--line);color:var(--ink-3);border:1px solid transparent}
 
 /* ---------- filter bar ---------- */
@@ -188,9 +188,12 @@ body{
 .pills-soft .pill{background:transparent;border-style:dashed}
 .pills-soft .pill.active{background:var(--brand-soft);border-style:solid;border-color:var(--brand-soft);color:var(--brand);font-weight:700;box-shadow:none}
 
-.stat{margin:16px 0 6px;font-size:13px;color:var(--ink-3)}
+.stat{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 6px;font-size:13px;color:var(--ink-3)}
 .stat b{color:var(--brand);font-weight:700}
 .stat-scope{color:var(--brand);font-weight:600}
+.stat-main{font-size:14px;color:var(--ink)}
+.stat-main b{font-size:16px}
+.stat-sub{font-size:12px;color:var(--ink-3)}
 
 /* ---------- card grid ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:56px}
@@ -208,13 +211,13 @@ body{
 .topic-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--brand-line)}
 .topic-card:hover::before{opacity:1}
 
-/* 1-4 月保留题 · 右上角预测角标 */
-.pred-tag{
-  position:absolute;top:0;right:0;z-index:2;
-  font-size:9.5px;font-weight:700;letter-spacing:.5px;line-height:1;
+/* 保留题标签右上角 · 预测角标 */
+.pred-mark{
+  position:absolute;top:-7px;right:-9px;z-index:2;
+  font-style:normal;font-size:9px;font-weight:700;letter-spacing:.3px;line-height:1;
   color:#fff;background:#6b5bd2;
-  padding:5px 9px;border-radius:0 var(--radius) 0 10px;
-  box-shadow:0 2px 6px rgba(107,91,210,.22);
+  padding:2px 5px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(107,91,210,.28);
 }
 .tc-top{display:flex;align-items:center;gap:8px;margin-bottom:11px}
 .badge{font-size:11.5px;font-weight:700;letter-spacing:.4px;padding:2px 8px;border-radius:6px;color:#fff}
@@ -227,8 +230,9 @@ body{
 .tc-title-cn{font-size:13px;color:var(--ink-3);margin:0 0 13px}
 .tc-preview{list-style:none;margin:0;padding:11px 0 0;border-top:1px dashed var(--line)}
 .tc-preview li{
-  font-size:12.8px;color:var(--ink-2);line-height:1.7;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:12.8px;color:var(--ink-2);line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  white-space:normal;overflow:hidden;
 }
 .tc-preview li::before{content:"—";color:var(--brand-line);margin-right:7px}
 .tc-preview li.more{color:var(--ink-3)}
@@ -281,6 +285,10 @@ body{
 /* 二维码卡片加宽版：文案较长（如「扫码下载「新东方雅思Pro」App」约 17 字符），需整行放下不折行 */
 .float-qr.qr-wide{width:190px}
 .float-qr.qr-wide .qr-caption{font-size:11px;letter-spacing:0;line-height:1.5}
+/* 宽屏且主内容未居中留白时，给右侧二维码留安全区，避免压住卡片文字 */
+@media (min-width:769px) and (max-width:1450px){
+  #pageList{padding-right:220px}
+}
 @media (max-width: 768px){
   .float-col{right:8px;top:auto;bottom:14px;transform:none;gap:8px}
   .float-dl{width:150px;padding:8px 8px}
