@@ -162,6 +162,8 @@ body{
 .sbtn.active{background:var(--brand);color:#fff;box-shadow:0 4px 12px -4px var(--brand)}
 .sbtn .cnt{font-size:11.5px;font-weight:500;margin-left:4px;opacity:.85}
 .sbtn.active .cnt{opacity:1}
+.sbtn .s-yr{font-size:11.5px;font-weight:600;opacity:.62;margin-right:5px;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.sbtn.active .s-yr{opacity:.9}
 
 /* 当季题库 · 右上角角标 */
 .hot-tag{
@@ -425,6 +427,9 @@ body{
 .site-footer code{background:var(--tint);padding:1px 6px;border-radius:4px;font-size:12px}
 
 @media (max-width:640px){
+  .sbtn{padding:7px 10px;font-size:13px}
+  .sbtn .s-yr{font-size:10.5px;margin-right:3px}
+  .sbtn .cnt{margin-left:2px}
   .wrap{padding:0 16px}
   .search-box input{width:100%;min-width:190px}
   .header-tools{width:100%}
