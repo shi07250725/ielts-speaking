@@ -260,7 +260,7 @@ body{
 /* 右侧浮动栏：下载按钮 + 二维码卡片（常驻） */
 .float-col{
   position:fixed;right:16px;top:52%;transform:translateY(-50%);
-  display:flex;flex-direction:column;align-items:stretch;gap:10px;z-index:90;
+  display:flex;flex-direction:column;align-items:stretch;gap:8px;z-index:90;
 }
 .float-dl{
   display:flex;align-items:center;justify-content:center;gap:8px;
@@ -279,12 +279,12 @@ body{
 
 .float-qr{
   width:170px;background:#fff;border-radius:14px;
-  padding:8px 10px 12px;
+  padding:6px 10px 9px;
   box-shadow:0 10px 32px rgba(15,30,60,.16),0 1px 3px rgba(15,30,60,.08);
   text-align:center;
 }
 .qr-img-wrap{
-  width:146px;height:146px;margin:4px auto 8px;padding:6px;
+  width:112px;height:112px;margin:2px auto 6px;padding:5px;
   border-radius:8px;background:#fff;border:1px solid var(--line);
   display:flex;align-items:center;justify-content:center;
 }
@@ -308,7 +308,7 @@ body{
   .float-qr{width:150px;padding:6px 8px 10px}
   .float-qr.qr-wide{width:180px}
   .float-qr.qr-wide .qr-caption{font-size:10.5px}
-  .qr-img-wrap{width:126px;height:126px}
+  .qr-img-wrap{width:96px;height:96px}
 }
 
 /* 资料登记下载弹层 */
