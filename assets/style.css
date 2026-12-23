@@ -259,8 +259,8 @@ body{
 
 /* 右侧浮动栏：下载按钮 + 二维码卡片（常驻） */
 .float-col{
-  position:fixed;right:16px;top:52%;transform:translateY(-50%);
-  display:flex;flex-direction:column;align-items:stretch;gap:8px;z-index:90;
+  position:fixed;right:16px;top:max(66px, calc(50% - 250px));
+  display:flex;flex-direction:column;align-items:stretch;gap:6px;z-index:90;
 }
 .float-dl{
   display:flex;align-items:center;justify-content:center;gap:8px;
@@ -284,7 +284,7 @@ body{
   text-align:center;
 }
 .qr-img-wrap{
-  width:112px;height:112px;margin:2px auto 6px;padding:5px;
+  width:104px;height:104px;margin:2px auto 5px;padding:5px;
   border-radius:8px;background:#fff;border:1px solid var(--line);
   display:flex;align-items:center;justify-content:center;
 }
